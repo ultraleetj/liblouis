@@ -142,9 +142,12 @@ jobs:
           - en-us-mathtext.ctb
           - eo-g1.ctb
           - eo-g1-x-system.ctb
+          - es-chem-8dots.utb
+          - es-chess.utb
           - Es-Es-G0.utb
           - es-g1.ctb
           - es-g2.ctb
+          - es-math-8dots.utb
           - es-no.utb
           - et-6dot.utb
           - et-g0.utb
@@ -199,6 +202,7 @@ jobs:
           - kok.ctb
           - kru.ctb
           - ks-in-g1.utb
+          - ky-g1.utb
           - lg-ug-g1.utb
           - lo-g1.utb
           - lt-6dot.utb
@@ -306,6 +310,7 @@ jobs:
           - uga.utb
           - uk-comp.utb
           - uk-detailed.utb
+          - uk-eu.utb
           - uk.utb
           - unicode-braille.utb
           - ur-pk-g1.utb

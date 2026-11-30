@@ -18,6 +18,7 @@ backtranslation_emphasis_SOURCES = backtranslation_emphasis.c
 checkTable_SOURCES = checkTable.c
 emphclass_SOURCES = emphclass.c
 attributeNames_SOURCES = attributeNames.c
+swapOperands_SOURCES = swapOperands.c
 findTable_SOURCES = findTable.c
 getTable_SOURCES = getTable.c
 hash_collision_SOURCES = hash_collision.c
@@ -29,6 +30,7 @@ typeform_SOURCES = typeform.c
 typeform_for_emphclass_SOURCES = typeform_for_emphclass.c
 check_metadata_SOURCES = check_metadata.c
 suggestChunks_SOURCES = suggestChunks.c
+swapdd_SOURCES = swapdd.c
 charToFallbackDots_SOURCES = charToFallbackDots.c
 
 program_TESTS =					\
@@ -37,6 +39,7 @@ program_TESTS =					\
 	check_metadata				\
 	emphclass				\
 	attributeNames				\
+	swapOperands				\
 	findTable				\
 	getTable				\
 	hash_collision				\
@@ -47,6 +50,7 @@ program_TESTS =					\
 	typeform				\
 	typeform_for_emphclass			\
 	suggestChunks				\
+	swapdd					\
 	charToFallbackDots
 
 check_PROGRAMS = $(program_TESTS)
@@ -57,6 +61,7 @@ dist_check_SCRIPTS =
 if !CROSS_COMPILING
 dist_check_SCRIPTS +=	 			\
 	check_all_tables.pl			\
+	check_deep_include.pl			\
 	check_endless_loop.pl			\
 	multiple_table_path.pl
 endif
@@ -124,6 +129,7 @@ dist_braille_specs_TESTS =				  \
 	braille-specs/en-us-g2.yaml			  \
 	braille-specs/en-us-g2-dictionary_harness.yaml	  \
 	braille-specs/eo-g1_harness.yaml		  \
+	braille-specs/es-chess.yaml			  \
 	braille-specs/es-g0-g1.yaml			  \
 	braille-specs/es-g2.yaml			  \
 	braille-specs/et_harness.yaml			  \
@@ -162,6 +168,7 @@ dist_braille_specs_TESTS =				  \
 	braille-specs/kmr.yaml				  \
 	braille-specs/ko-2006-g2_harness.yaml		  \
 	braille-specs/ko-g2_harness.yaml		  \
+	braille-specs/ky.yaml				  \
 	braille-specs/litdigits6Dots_backward.yaml	  \
 	braille-specs/lg-ug-g1.yaml			  \
 	braille-specs/lo.yaml				  \
@@ -188,7 +195,7 @@ dist_braille_specs_TESTS =				  \
 	braille-specs/rw-rw-g1.yaml			  \
 	braille-specs/sah.yaml				  \
 	braille-specs/sk-g1_harness.yaml		  \
-	braille-specs/sl-g1.yaml			  \
+	braille-specs/sl.yaml				  \
 	braille-specs/smi.yaml				  \
 	braille-specs/spaces.yaml			  \
 	braille-specs/sr.yaml				  \
@@ -219,6 +226,7 @@ dist_braille_specs_TESTS +=				\
 	braille-specs/akk.yaml				\
 	braille-specs/akk-borger.yaml			\
 	braille-specs/cuneiform-transliterated.yaml	\
+	braille-specs/es-math-8dots.yaml		\
 	braille-specs/grc-international-composed.yaml	\
 	braille-specs/hbo.yaml				\
 	braille-specs/hu-hu-g1-hyph_harness.yaml	\
@@ -238,7 +246,7 @@ dist_yaml_TESTS =				\
 	yaml/capsnocont.yaml			\
 	yaml/capsword.yaml			\
 	yaml/case-sensitivity.yaml		\
-	yaml/compbrlAtCursor_with_equals.yaml	\
+	yaml/compbrlAtCursor.yaml		\
 	yaml/computer_braille.yaml		\
 	yaml/emphasis.yaml			\
 	yaml/example_test.yaml			\
@@ -254,6 +262,7 @@ dist_yaml_TESTS =				\
 	yaml/issue-963.yaml			\
 	yaml/letterDefTest_harness.yaml		\
 	yaml/match-vs-always.yaml		\
+	yaml/multind.yaml			\
 	yaml/multipass-backward.yaml		\
 	yaml/multipass-forward.yaml		\
 	yaml/multipass.yaml			\
